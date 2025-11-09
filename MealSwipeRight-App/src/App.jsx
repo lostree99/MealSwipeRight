@@ -102,46 +102,38 @@ function App() {
     setUserInfo(newUserInfo);
   };
 
-  const handleWorkoutUpdate = (workout) => {
-    // Update gym data with new workout
-    const updatedWorkouts = [...gymData.workouts];
-    const existingIndex = updatedWorkouts.findIndex(w => w.id === workout.id);
-    
-    if (existingIndex >= 0) {
-      updatedWorkouts[existingIndex] = workout;
-    } else {
-      updatedWorkouts.push(workout);
-    }
+  const handleWorkoutUpdate = (updatedWorkouts = []) => {
+    const workoutsArray = Array.isArray(updatedWorkouts)
+      ? updatedWorkouts
+      : [];
 
-    // Extract exercise data for metrics
     const benchPressData = [];
     const squatData = [];
 
-    updatedWorkouts.forEach(w => {
-      w.exercises.forEach(ex => {
-        if (ex.name.toLowerCase().includes('bench')) {
-          ex.sets.forEach(set => {
-            benchPressData.push({
-              date: w.date,
-              weight: set.weight,
-              reps: set.reps
-            });
-          });
-        }
-        if (ex.name.toLowerCase().includes('squat')) {
-          ex.sets.forEach(set => {
-            squatData.push({
-              date: w.date,
-              weight: set.weight,
-              reps: set.reps
-            });
-          });
-        }
+    workoutsArray.forEach((workout) => {
+      workout.exercises?.forEach((exercise) => {
+        const exerciseName = exercise.name?.toLowerCase() || '';
+
+        exercise.sets?.forEach((set) => {
+          const entry = {
+            date: workout.completedAt || workout.date,
+            weight: Number(set.weight) || 0,
+            reps: Number(set.reps) || 0,
+            volume: Number(set.volume) || (Number(set.weight) || 0) * (Number(set.reps) || 0)
+          };
+
+          if (exerciseName.includes('bench')) {
+            benchPressData.push(entry);
+          }
+          if (exerciseName.includes('squat')) {
+            squatData.push(entry);
+          }
+        });
       });
     });
 
     setGymData({
-      workouts: updatedWorkouts,
+      workouts: workoutsArray,
       benchPress: benchPressData,
       squat: squatData
     });

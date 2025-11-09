@@ -5,20 +5,27 @@
 }
 
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #f6f7ff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --mf-surface: #ffffff;
+  --mf-surface-soft: #f8fbff;
+  --mf-surface-strong: #eef2ff;
+  --mf-primary: #6366f1;
+  --mf-primary-strong: #312e81;
+  --mf-accent: #0ea5e9;
+  --mf-text: #0f172a;
+  --mf-muted: #475569;
+  --mf-border: rgba(148, 163, 184, 0.32);
 }
 
 body {
@@ -26,8 +33,22 @@ body {
   min-width: 320px;
   min-height: 100vh;
   overflow-x: hidden;
+  background: linear-gradient(180deg, #f5f6ff 0%, #f1f5ff 40%, #f8fbff 100%);
+  color: var(--mf-text);
 }
 
 #root {
   min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.25);
+  color: var(--mf-text);
 }
