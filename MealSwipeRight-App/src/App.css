@@ -1,7 +1,9 @@
 .app {
   min-height: 100vh;
   position: relative;
-  padding-bottom: 80px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  color: var(--mf-text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 250, 255, 0.95) 50%, rgba(236, 243, 255, 1) 100%);
 }
-
-/* Remove old app styles - now handled by individual pages */
